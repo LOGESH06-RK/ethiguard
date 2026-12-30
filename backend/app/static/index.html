@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETHIGUARD – Automated Web Security</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Landing Page -->
+    <section id="view-landing" class="view active">
+      <header class="landing-nav">
+        <div class="brand">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 5.5V11.5C4 16.9 7.4 21.8 12 23C16.6 21.8 20 16.9 20 11.5V5.5L12 2Z" stroke="#22d3ee" stroke-width="2" fill="rgba(34,211,238,0.12)"/>
+              <path d="M8.5 12L11 14.5L15.8 9.5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>ETHIGUARD</span>
+        </div>
+        <div class="nav-actions">
+          <button class="btn btn-ghost" data-nav="auth" data-auth-tab="login">Sign In</button>
+          <button class="btn btn-primary" data-nav="auth" data-auth-tab="register">Get Started</button>
+        </div>
+      </header>
+
+      <main class="landing-main">
+        <div class="hero-card">
+          <div class="pill">AI-POWERED AUTOMATED WEB SECURITY</div>
+          <h1>Inspect, Detect, Validate &amp; Report Web Vulnerabilities with Precision</h1>
+          <p class="hero-sub">
+            ETHIGUARD unites authorized live website reconnaissance, safe ZIP static source code analysis,
+            machine learning vulnerability classification, CVSS-based risk scoring, and automated
+            PDF/HTML/JSON reporting in one transparent platform.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" data-nav="auth" data-auth-tab="register">Launch Assessment Platform</button>
+            <button class="btn btn-outline btn-lg" data-nav="auth" data-auth-tab="login">Analyst Sign In</button>
+          </div>
+          <div class="auth-notice">
+            <strong>Authorized Testing Only:</strong> Live scans require explicit authorization confirmation and enforce strict
+            SSRF protection (private/loopback/metadata IPs blocked). Active validation performs only non-destructive checks.
+            Uploaded ZIP source code is safely extracted in isolation and is never executed.
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Live Reconnaissance</h3>
+            <p>WHOIS, DNS (A/MX/NS), crt.sh subdomain discovery with DNS checks, TLS inspection, security headers, cookies, robots.txt, and same-origin crawling.</p>
+          </article>
+          <article class="feature-card">
+            <h3>ZIP Static Analysis</h3>
+            <p>Safe archive validation (zip-slip/bomb defense), Python AST checks, multi-language rules, secret detection, and OSV dependency advisories.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Real AI Detection Engine</h3>
+            <p>Trained Scikit-learn RandomForest &amp; Neural Network pipeline with real held-out Precision, Recall, F1, and confusion matrix reporting.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Evidence-Backed Validation</h3>
+            <p>Separates Confirmed, Suspected, and Unverified findings. Keeps AI confidence strictly distinct from CVSS v3.1 severity scores.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Risk &amp; Remediation</h3>
+            <p>Maps findings to CWE, OWASP Top 10, real OSV CVE IDs (never fabricated), impact summaries, and actionable remediation steps.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Multi-Format Reports</h3>
+            <p>Generates real PDF (ReportLab), interactive filterable HTML, and machine-readable JSON reports from live SQLite records.</p>
+          </article>
+        </div>
+
+        <div class="pipeline-strip">
+          <h2>End-to-End 7-Stage Pipeline</h2>
+          <div class="pipeline-steps">
+            <span>1. Initialize</span><span>→</span>
+            <span>2. Recon / Unzip</span><span>→</span>
+            <span>3. Preprocess</span><span>→</span>
+            <span>4. Detect + AI</span><span>→</span>
+            <span>5. Validate</span><span>→</span>
+            <span>6. CVSS Risk</span><span>→</span>
+            <span>7. Reports</span>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Auth View -->
+    <section id="view-auth" class="view">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="brand center">
+            <div class="logo-mark">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L4 5.5V11.5C4 16.9 7.4 21.8 12 23C16.6 21.8 20 16.9 20 11.5V5.5L12 2Z" stroke="#22d3ee" stroke-width="2" fill="rgba(34,211,238,0.12)"/>
+                <path d="M8.5 12L11 14.5L15.8 9.5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span>ETHIGUARD</span>
+          </div>
+          <p class="muted center" style="margin-bottom:18px;">Automated Web Security Platform</p>
+
+          <div class="tab-bar">
+            <button id="tab-login" class="tab active" type="button">Sign In</button>
+            <button id="tab-register" class="tab" type="button">Create Account</button>
+          </div>
+
+          <div id="auth-error" class="alert error hidden"></div>
+
+          <form id="form-login" class="auth-form">
+            <label>Username or Email
+              <input type="text" id="login-identifier" required placeholder="analyst@example.com" autocomplete="username" />
+            </label>
+            <label>Password
+              <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+
+          <form id="form-register" class="auth-form hidden">
+            <label>Username
+              <input type="text" id="reg-username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.-]+" placeholder="security_analyst" autocomplete="username" />
+            </label>
+            <label>Email Address
+              <input type="email" id="reg-email" required placeholder="analyst@example.com" autocomplete="email" />
+            </label>
+            <label>Password (min. 8 characters)
+              <input type="password" id="reg-password" required minlength="8" placeholder="Create a strong password" autocomplete="new-password" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Enter</button>
+          </form>
+
+          <button class="btn btn-ghost btn-block" style="margin-top:12px;" data-nav="landing">← Back to Overview</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Shell -->
+    <div id="app-shell" class="shell hidden">
+      <aside class="sidebar">
+        <div class="brand side-brand">
+          <div class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 5.5V11.5C4 16.9 7.4 21.8 12 23C16.6 21.8 20 16.9 20 11.5V5.5L12 2Z" stroke="#22d3ee" stroke-width="2" fill="rgba(34,211,238,0.12)"/>
+              <path d="M8.5 12L11 14.5L15.8 9.5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>ETHIGUARD</span>
+        </div>
+        <nav class="side-nav">
+          <button class="nav-item active" data-page="dashboard">Dashboard</button>
+          <button class="nav-item" data-page="new-scan">New Scan</button>
+          <button class="nav-item" data-page="history">Scan History</button>
+          <button class="nav-item" data-page="ai">AI Engine</button>
+        </nav>
+        <div class="side-footer">
+          <div id="sys-status" class="sys-status">Checking backend...</div>
+          <div class="user-box">
+            <span id="current-username" class="truncate">Analyst</span>
+            <button id="btn-logout" class="btn btn-ghost btn-sm" type="button">Logout</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <h2 id="page-title">Security Dashboard</h2>
+          <div class="topbar-actions">
+            <button class="btn btn-outline btn-sm" id="btn-refresh">Refresh</button>
+            <button class="btn btn-primary btn-sm" data-page="new-scan">+ New Assessment</button>
+          </div>
+        </header>
+
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Dashboard Page -->
+        <section id="page-dashboard" class="page active">
+          <div class="kpi-grid" id="dashboard-kpis"></div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Vulnerability Severity Distribution</h3>
+              <div id="chart-severity" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <h3>Top Vulnerability Categories</h3>
+              <div id="chart-categories" class="chart-box"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Scanning Activity</h3>
+              <button class="btn btn-ghost btn-sm" data-page="history">View All →</button>
+            </div>
+            <div id="dashboard-recent"></div>
+          </div>
+        </section>
+
+        <!-- New Scan Page -->
+        <section id="page-new-scan" class="page">
+          <div class="card">
+            <div class="tab-bar">
+              <button id="scan-tab-url" class="tab active" type="button">Live Website URL Scan</button>
+              <button id="scan-tab-zip" class="tab" type="button">Source Code ZIP Scan</button>
+            </div>
+
+            <div id="new-scan-error" class="alert error hidden"></div>
+
+            <!-- URL Form -->
+            <form id="form-url-scan">
+              <label>Authorized Target Website URL
+                <input type="url" id="scan-url-input" placeholder="https://example.com" required />
+              </label>
+              <p class="hint">Only public HTTP/HTTPS domains are permitted. Loopback, private RFC1918, and cloud metadata IPs are blocked automatically (SSRF defense).</p>
+
+              <label class="checkbox-row warn-box">
+                <input type="checkbox" id="scan-auth-confirm" required />
+                <span>I confirm that I own this target or have explicit written authorization to perform passive reconnaissance and non-destructive security checks.</span>
+              </label>
+
+              <div class="config-block">
+                <h4>Scan Configuration</h4>
+                <div class="config-grid">
+                  <label class="cfg-item"><input type="checkbox" id="url-cfg-recon" checked /><div><strong>Reconnaissance</strong><span>WHOIS, DNS A/MX/NS, crt.sh subdomains &amp; crawling.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="url-cfg-tech" checked /><div><strong>Technology Detection</strong><span>Fingerprints servers, frameworks, CMS &amp; cookies.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="url-cfg-headers" checked /><div><strong>Security Header Analysis</strong><span>HSTS, CSP, X-Frame-Options, cookie flags &amp; TLS.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="url-cfg-ai" checked /><div><strong>AI Vulnerability Detection</strong><span>Screens extracted inline script snippets with ML.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="url-cfg-val" checked /><div><strong>Safe Validation</strong><span>Non-destructive CSRF/header/TLS verification only.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="url-cfg-nmap" /><div><strong>Nmap Port Scan (Optional)</strong><span id="nmap-hint">Runs only when Nmap binary is installed.</span></div></label>
+                </div>
+                <label class="inline-field">Max Pages to Crawl
+                  <input type="number" id="url-cfg-maxpages" min="1" max="50" value="12" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-start-url">Start Authorized URL Scan</button>
+            </form>
+
+            <!-- ZIP Form -->
+            <form id="form-zip-scan" class="hidden">
+              <div id="zip-dropzone" class="dropzone" tabindex="0">
+                <input type="file" id="scan-zip-input" accept=".zip" hidden />
+                <div class="dz-title">Drop your project <strong>.zip</strong> archive here or click to browse</div>
+                <div class="dz-sub" id="zip-selected-info">Max 25 MB &bull; Max 1,000 files &bull; Zip-slip &amp; decompression bomb protection enabled &bull; Code is never executed</div>
+              </div>
+
+              <div class="config-block">
+                <h4>Static Analysis Configuration</h4>
+                <div class="config-grid">
+                  <label class="cfg-item"><input type="checkbox" id="zip-cfg-source" checked /><div><strong>Source Code Analysis</strong><span>Python AST + multi-lang SQLi/XSS/CMDi/path/secret rules.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="zip-cfg-deps" checked /><div><strong>Dependency Analysis</strong><span>Parses requirements.txt, package.json &amp; pubspec.yaml via OSV.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="zip-cfg-ai" checked /><div><strong>AI Vulnerability Detection</strong><span>Scores &amp; classifies code snippets using trained ML/NN.</span></div></label>
+                  <label class="cfg-item"><input type="checkbox" id="zip-cfg-val" checked /><div><strong>Evidence Validation</strong><span>Separates confirmed, suspected &amp; unverified findings.</span></div></label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-start-zip">Start Static ZIP Analysis</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Scan Progress Page -->
+        <section id="page-progress" class="page">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 id="prog-title">Scan Progress</h3>
+                <p id="prog-subtitle" class="muted">Connecting to backend execution engine...</p>
+              </div>
+              <span id="prog-status-badge" class="status-pill">QUEUED</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div id="prog-bar" class="progress-bar" style="width:0%"></div>
+            </div>
+            <div id="prog-stages" class="stage-list"></div>
+            <div id="prog-error" class="alert error hidden"></div>
+            <div class="actions-row" style="margin-top:16px;">
+              <button id="btn-open-results" class="btn btn-primary hidden" type="button">View Full Results Dashboard</button>
+              <button class="btn btn-outline" data-page="history" type="button">Go to Scan History</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Live Backend Execution Logs</h3>
+            <div id="prog-logs" class="log-console"></div>
+          </div>
+        </section>
+
+        <!-- Results Dashboard Page -->
+        <section id="page-results" class="page">
+          <div class="card">
+            <div class="card-head wrap">
+              <div>
+                <h3 id="res-title">Scan Results</h3>
+                <p id="res-meta" class="muted"></p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" id="dl-pdf">Download PDF</button>
+                <button class="btn btn-outline btn-sm" id="dl-html">Download HTML</button>
+                <button class="btn btn-outline btn-sm" id="dl-json">Download JSON</button>
+              </div>
+            </div>
+            <div id="res-kpis" class="kpi-grid compact"></div>
+          </div>
+
+          <div class="card">
+            <div class="tab-bar">
+              <button class="tab active" data-res-tab="findings">Findings</button>
+              <button class="tab" data-res-tab="recon">Recon / Project Details</button>
+              <button class="tab" data-res-tab="validation">Validation Log</button>
+              <button class="tab" data-res-tab="limitations">Limitations</button>
+            </div>
+
+            <div id="res-pane-findings">
+              <div class="filter-bar">
+                <select id="filter-res-sev">
+                  <option value="ALL">All Severities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                  <option value="Informational">Informational</option>
+                </select>
+                <select id="filter-res-val">
+                  <option value="ALL">All Validation Statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Suspected">Suspected</option>
+                  <option value="Unverified">Unverified</option>
+                  <option value="False Positive">False Positive</option>
+                </select>
+                <input type="search" id="filter-res-q" placeholder="Filter by title, CWE, CVE, file, endpoint..." />
+              </div>
+              <div id="res-findings-list"></div>
+            </div>
+            <div id="res-pane-recon" class="hidden"></div>
+            <div id="res-pane-validation" class="hidden"></div>
+            <div id="res-pane-limitations" class="hidden"></div>
+          </div>
+        </section>
+
+        <!-- Scan History Page -->
+        <section id="page-history" class="page">
+          <div class="card">
+            <div class="filter-bar">
+              <input type="search" id="hist-search" placeholder="Search target name or scan ID..." />
+              <select id="hist-type">
+                <option value="">All Types</option>
+                <option value="url">URL Scans</option>
+                <option value="zip">ZIP Scans</option>
+              </select>
+              <select id="hist-status">
+                <option value="">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="running">Running</option>
+                <option value="queued">Queued</option>
+                <option value="failed">Failed</option>
+              </select>
+              <button id="btn-compare" class="btn btn-outline btn-sm" disabled>Compare Selected (0/2)</button>
+            </div>
+            <div id="history-table"></div>
+          </div>
+          <div id="compare-panel" class="card hidden"></div>
+        </section>
+
+        <!-- AI Engine Page -->
+        <section id="page-ai" class="page">
+          <div class="card">
+            <h3>AI Vulnerability Detection Engine Status</h3>
+            <div id="ai-meta-panel">Loading model metadata...</div>
+          </div>
+          <div class="card">
+            <h3>Live Code Snippet Classifier</h3>
+            <p class="hint">Test the trained Scikit-learn hybrid model on a single code snippet. Returns predicted category, confidence score, and supporting features.</p>
+            <form id="form-ai-predict">
+              <textarea id="ai-code-input" rows="6" placeholder='cursor.execute("SELECT * FROM users WHERE name = ?", (user_name,))'></textarea>
+              <button type="submit" class="btn btn-primary" style="margin-top:10px;">Analyze Snippet with AI</button>
+            </form>
+            <div id="ai-predict-result" style="margin-top:14px;"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

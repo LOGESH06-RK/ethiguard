@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & local runtime state
+.env
+backend/.env
+backend/.runtime_secret
+backend/data/ethiguard.db
+backend/data/ethiguard.db-shm
+backend/data/ethiguard.db-wal
+backend/data/tmp_scans/
+backend/data/reports/
+
+# Flutter build artifacts
+frontend_flutter/.dart_tool/
+frontend_flutter/build/
+frontend_flutter/.flutter-plugins*

@@ -1,0 +1,191 @@
+{
+  "version": "ethiguard-sklearn-v1.0",
+  "dataset_name": "ETHIGUARD Curated Baseline Corpus v1.0",
+  "dataset_notes": "Compact, manually curated multi-language dataset (Python, JavaScript, PHP, Java) covering 9 vulnerability categories and Safe coding controls mapped to OWASP Top 10 / CWE. Intended as an honest baseline model; retrain with larger public datasets (e.g., NIST Juliet, Big-Vul, DiverseVul) for production-grade generalization.",
+  "total_unique_samples": 196,
+  "train_samples": 147,
+  "test_samples": 49,
+  "trained_at": "2026-12-29T05:42:31.211506+00:00",
+  "tensorflow_status": "not installed (optional; train_tensorflow.py provided for Python 3.10\u20133.12)",
+  "models": [
+    {
+      "id": "binary-rf-v1",
+      "name": "Binary Vulnerable vs Safe Classifier (RandomForest)",
+      "version": "ethiguard-sklearn-v1.0",
+      "framework": "scikit-learn RandomForestClassifier",
+      "task": "binary_classification",
+      "artifact_path": "app\\ai_engine\\artifacts\\binary_model.joblib",
+      "status": "trained",
+      "accuracy": 0.9592,
+      "precision": 0.9545,
+      "recall": 1.0,
+      "f1_score": 0.9767,
+      "confusion_matrix": [
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          42
+        ]
+      ],
+      "labels": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "multiclass-selected-v1",
+      "name": "Multi-Class Vulnerability Neural Network (MLP)",
+      "version": "ethiguard-sklearn-v1.0",
+      "framework": "scikit-learn MLPClassifier",
+      "task": "multiclass_category_classification",
+      "artifact_path": "app\\ai_engine\\artifacts\\multiclass_model.joblib",
+      "status": "trained",
+      "accuracy": 0.9184,
+      "precision": 0.9277,
+      "recall": 0.9184,
+      "f1_score": 0.9192,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "labels": [
+        "Command Injection",
+        "Cross-Site Scripting",
+        "Hardcoded Credentials",
+        "Insecure Authentication",
+        "Insecure Configuration",
+        "Path Traversal",
+        "SQL Injection",
+        "Safe",
+        "Unsafe File Upload",
+        "Weak Cryptography"
+      ]
+    }
+  ],
+  "comparison": {
+    "mlp_weighted_f1": 0.9192,
+    "logreg_weighted_f1": 0.8515,
+    "selected_multiclass": "scikit-learn MLPClassifier"
+  }
+}
